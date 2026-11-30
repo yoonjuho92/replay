@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local db (NEXT_PUBLIC_LOCAL_DB=1)
+/.local-data

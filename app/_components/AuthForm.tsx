@@ -12,6 +12,9 @@ type Props = {
   submitLabel: string;
 };
 
+// 로컬 모드에서는 이메일이 아닌 아이디(예: 4040y)와 짧은 비밀번호로 로그인한다.
+const LOCAL_DB = process.env.NEXT_PUBLIC_LOCAL_DB === "1";
+
 export function AuthForm({ action, submitLabel }: Props) {
   const [state, formAction] = useActionState<AuthFormState, FormData>(
     action,
@@ -24,12 +27,12 @@ export function AuthForm({ action, submitLabel }: Props) {
       className="flex w-full max-w-sm flex-col gap-4 text-[#503836]"
     >
       <label className="flex flex-col gap-1 text-sm font-bold">
-        이메일
+        {LOCAL_DB ? "아이디" : "이메일"}
         <input
-          type="email"
+          type={LOCAL_DB ? "text" : "email"}
           name="email"
           required
-          autoComplete="email"
+          autoComplete={LOCAL_DB ? "username" : "email"}
           className="rounded border border-[#CCE7D7] bg-white px-3 py-2 text-base font-normal"
         />
       </label>
@@ -40,7 +43,7 @@ export function AuthForm({ action, submitLabel }: Props) {
           type="password"
           name="password"
           required
-          minLength={6}
+          minLength={LOCAL_DB ? undefined : 6}
           autoComplete="current-password"
           className="rounded border border-[#CCE7D7] bg-white px-3 py-2 text-base font-normal"
         />
